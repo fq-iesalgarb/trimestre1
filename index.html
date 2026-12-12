@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ca" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qüestionari Unitats 1, 2 i 3 — Física i Química 3r ESO | IES Algarb</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- KaTeX CSS i JS per al renderitzat científic -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #ccfbf1;
+      --accent: #1d4ed8;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #14532d;
+      --error-bg: #fee2e2;
+      --error-border: #dc2626;
+      --error-text: #7f1d1d;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary: #14b8a6;
+      --primary-hover: #2dd4bf;
+      --primary-soft: #134e4a;
+      --accent: #60a5fa;
+      --success-bg: #052e16;
+      --success-border: #22c55e;
+      --success-text: #bbf7d0;
+      --error-bg: #450a0a;
+      --error-border: #ef4444;
+      --error-text: #fecaca;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Capçalera institucional */
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .header-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .theme-btn {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Contenidor principal */
+    main {
+      max-width: 960px;
+      margin: 1.75rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-title {
+      font-size: 1.45rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .intro-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Dades de l'alumnat */
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .form-group input {
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Barra de progrés */
+    .progress-bar-wrap {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 72px;
+      z-index: 90;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background-color: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .progress-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Preguntes */
+    .question-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+      transition: border-color 0.25s;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+    }
+
+    .q-number {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+      background-color: var(--primary-soft);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .q-unit {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .q-text {
+      font-size: 1.03rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.75rem 0.95rem;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: var(--bg-subtle);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .option-label:hover {
+      border-color: var(--primary);
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 0.28rem;
+      accent-color: var(--primary);
+      transform: scale(1.1);
+      cursor: pointer;
+    }
+
+    .option-label.correct-opt {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
+    .option-label.wrong-opt {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .feedback-box {
+      margin-top: 0.9rem;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background-color: var(--success-bg);
+      border-left: 4px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .feedback-box.ko {
+      background-color: var(--error-bg);
+      border-left: 4px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    /* Botons d'acció i resultats */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.85rem 1.6rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0.85rem 1.4rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .result-panel {
+      display: none;
+      margin-top: 1.75rem;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      border: 2px solid var(--primary);
+      background-color: var(--bg-card);
+      box-shadow: var(--shadow);
+    }
+
+    .result-panel.show {
+      display: block;
+    }
+
+    .score-big {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0.4rem 0;
+    }
+
+    .status-msg {
+      margin-top: 0.75rem;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .alert-inline {
+      color: #dc2626;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 0.75rem;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="brand">
+        <img src="favicon.svg" alt="Logotip atòmic IES Algarb">
+        <div class="brand-text">
+          <h1>IES Algarb — Departament de Física i Química</h1>
+          <p>3r d'ESO · Repàs Unitats 1, 2 i 3</p>
+        </div>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Canvia el mode de color">
+        <span id="themeIcon">🌙</span>
+        <span id="themeText">Mode fosc</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 class="intro-title">Qüestionari d'Avaluació: L'Àtom, la Taula Periòdica i l'Enllaç Químic</h2>
+      <p class="intro-desc">
+        Respon les 20 preguntes següents per repassar els conceptes fonamentals de les tres primeres unitats. 
+        L'ordre de les opcions de resposta es genera de manera aleatòria per a cada sessió. 
+        Abans de començar, introdueix el teu nom i el codi d'aula perquè la teva qualificació quedi enregistrada.
+      </p>
+
+      <div class="student-grid">
+        <div class="form-group">
+          <label for="studentName">Nom i llinatges de l'alumne/a *</label>
+          <input type="text" id="studentName" placeholder="Ex: Maria Joan Ferrer" required autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="classCode">Codi d'aula *</label>
+          <input type="text" id="classCode" placeholder="Ex: FQ3ESO-A" required>
+        </div>
+      </div>
+      <p class="alert-inline" id="validationMsg">⚠️ Si us plau, escriu el teu nom complet, el codi d'aula i respon totes les preguntes abans d'enviar.</p>
+    </section>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span class="progress-label" id="progressLabel">0 / 20 respostes</span>
+    </div>
+
+    <form id="quizForm" novalidate>
+      <div id="questionsContainer"></div>
+
+      <div class="actions-row">
+        <button type="submit" class="btn-primary" id="submitBtn">Corregir i enregistrar nota</button>
+        <button type="button" class="btn-secondary" id="resetBtn">Reiniciar i barrejar opcions</button>
+      </div>
+    </form>
+
+    <section class="result-panel" id="resultPanel" aria-live="polite">
+      <h3>Resultat de la prova</h3>
+      <div class="score-big" id="scoreDisplay">0,00 / 10</div>
+      <p id="summaryText"></p>
+      <div class="status-msg" id="syncStatus">Preparant l'enviament de dades...</div>
+    </section>
+  </main>
+
+  <footer>
+    IES Algarb · Física i Química 3r d'ESO · Material didàctic interactiu
+  </footer>
+
+  <script>
+    // =========================================================================
+    // URL DE L'APLICACIÓ WEB DE GOOGLE APPS SCRIPT (IES ALGARB)
+    // =========================================================================
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzygUGoYMDsYEpqNaMDnZoYkoR5m10a3GTmJWH09GAv7xVZTc7cE37MMDiWJSf-ZvGM/exec";
+
+    // =========================================================================
+    // FUNCIONS D'INVOLUCRACIÓ DE KATEX (mInline i mBlock) AMB FALLBACK SEGUR
+    // =========================================================================
+    function formatFallbackHtml(latex) {
+      return latex
+        .replace(/\\text\{([^}]+)\}/g, "$1")
+        .replace(/\\alpha/g, "α")
+        .replace(/\\beta/g, "β")
+        .replace(/\\gamma/g, "γ")
+        .replace(/\\,/g, " ")
+        .replace(/\\;/g, " ")
+        .replace(/\{\}_\{([^}]+)\}\^\{([^}]+)\}/g, "<sub>$1</sub><sup>$2</sup>")
+        .replace(/\^\{([^}]+)\}/g, "<sup>$1</sup>")
+        .replace(/_\{([^}]+)\}/g, "<sub>$1</sub>")
+        .replace(/\^([0-9+-]+)/g, "<sup>$1</sup>")
+        .replace(/_([0-9]+)/g, "<sub>$1</sub>");
+    }
+
+    function mInline(latex) {
+      if (typeof window.katex !== "undefined" && window.katex.renderToString) {
+        return window.katex.renderToString(latex, { throwOnError: false, displayMode: false });
+      }
+      return formatFallbackHtml(latex);
+    }
+
+    function mBlock(latex) {
+      if (typeof window.katex !== "undefined" && window.katex.renderToString) {
+        return window.katex.renderToString(latex, { throwOnError: false, displayMode: true });
+      }
+      return `<div style="text-align:center; margin:0.5rem 0;">${formatFallbackHtml(latex)}</div>`;
+    }
+
+    // =========================================================================
+    // ALGORISME DE MESCLA ALEATÒRIA (FISHER-YATES)
+    // =========================================================================
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // =========================================================================
+    // GESTIÓ DEL MODE LLUMINÓS / FOSC
+    // =========================================================================
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeText = document.getElementById("themeText");
+    const htmlEl = document.documentElement;
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      localStorage.setItem("iesalgarb_theme", theme);
+      if (theme === "dark") {
+        themeIcon.textContent = "☀️";
+        themeText.textContent = "Mode lluminós";
+      } else {
+        themeIcon.textContent = "🌙";
+        themeText.textContent = "Mode fosc";
+      }
+    }
+
+    const savedTheme = localStorage.getItem("iesalgarb_theme") || "light";
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+      applyTheme(next);
+    });
+
+    // =========================================================================
+    // BANC DE 20 PREGUNTES (ORDRE FIX DE PREGUNTES, OPCIONS BARREJABLES)
+    // =========================================================================
+    function getBaseQuestions() {
+      return [
+        // --- UNITAT 1: L'ÀTOM (8 preguntes) ---
+        {
+          unit: "Unitat 1 · L'àtom",
+          q: () => `Quin científic va proposar el model atòmic en què l'àtom és una esfera massissa carregada positivament amb electrons (${mInline("e^-")}) incrustats, semblant a una pasta amb panses?`,
+          options: () => [
+            "John Dalton",
+            "J. J. Thomson",
+            "Ernest Rutherford",
+            "Niels Bohr"
+          ],
+          correct: 1,
+          explanation: () => `J. J. Thomson va descobrir l'electró (${mInline("e^-")}) i va proposar que els electrons estaven incrustats dins una esfera de càrrega positiva.`
+        },
+        {
+          unit: "Unitat 1 · L'àtom",
+          q: () => `Quina conclusió principal va extreure Ernest Rutherford del seu experiment de la làmina d'or?`,
+          options: () => [
+            "Que l'àtom és completament massís i indivisible.",
+            "Que els electrons es mouen en orbitals probabilístics.",
+            "Que la major part de l'àtom és espai buit i la càrrega positiva es concentra en un nucli central molt petit.",
+            "Que els neutrons tenen càrrega elèctrica negativa."
+          ],
+          correct: 2,
+          explanation: () => `La majoria de partícules travessaven la làmina sense desviar-se (espai buit), mentre que unes poques rebotaven en xocar contra un nucli petit, dens i positiu.`
+        },
+        {
+          unit: "Unitat 1 · L'àtom",
+          q: () => `Quina és la capacitat màxima d'electrons que poden allotjar, respectivament, la primera, la segona i la tercera capa del model atòmic de Bohr?`,
+          options: () => [
+            "2, 8 i 18 electrons",
+            "2, 8 i 8 electrons",
+            "8, 18 i 32 electrons",
+            "2, 6 i 10 electrons"
+          ],
+          correct: 0,
+          explanation: () => `Segons el model de Bohr, les quatre primeres capes admeten com a màxim ${mInline("2, 8, 18")} i ${mInline("32")} electrons respectivament.`
+        },
+        {
+          unit: "Unitat 1 · L'àtom",
+          q: () => `Un àtom neutre es representa com ${mInline("{}_{19}^{39}\\text{K}")}. Quants protons, neutrons i electrons té?`,
+          options: () => [
+            `${mInline("19\\text{ p}^+,\\; 39\\text{ n}^0,\\; 19\\text{ e}^-")}`,
+            `${mInline("39\\text{ p}^+,\\; 19\\text{ n}^0,\\; 39\\text{ e}^-")}`,
+            `${mInline("19\\text{ p}^+,\\; 20\\text{ n}^0,\\; 19\\text{ e}^-")}`,
+            `${mInline("20\\text{ p}^+,\\; 19\\text{ n}^0,\\; 20\\text{ e}^-")}`
+          ],
+          correct: 2,
+          explanation: () => `El nombre atòmic és ${mInline("Z = 19")} (${mInline("19\\text{ p}^+")} i ${mInline("19\\text{ e}^-")} per ser neutre). El nombre de neutrons és ${mInline("N = A - Z = 39 - 19 = 20\\text{ n}^0")}.`
+        },
+        {
+          unit: "Unitat 1 · L'àtom",
+          q: () => `Quan un àtom neutre de ferro (${mInline("Z = 26")}) perd 3 electrons, quin ió es forma i quants electrons conserva?`,
+          options: () => [
+            `Catió ${mInline("\\text{Fe}^{3+}")} amb ${mInline("23\\text{ e}^-")}`,
+            `Anió ${mInline("\\text{Fe}^{3-}")} amb ${mInline("29\\text{ e}^-")}`,
+            `Catió ${mInline("\\text{Fe}^{3+}")} amb ${mInline("29\\text{ e}^-")}`,
+            `Anió ${mInline("\\text{Fe}^{3-}")} amb ${mInline("23\\text{ e}^-")}`
+          ],
+          correct: 0,
+          explanation: () => `En perdre 3 càrregues negatives, queda un excés de 3 càrregues positives (${mInline("\\text{Fe}^{3+}")}) i el nombre d'electrons passa a ser ${mInline("26 - 3 = 23\\text{ e}^-")}.`
+        },
+        {
+          unit: "Unitat 1 · L'àtom",
+          q: () => `Què caracteritza dos àtoms que són isòtops d'un mateix element químic, com ara ${mInline("{}_{17}^{35}\\text{Cl}")} i ${mInline("{}_{17}^{37}\\text{Cl}")}?`,
+          options: () => [
+            "Tenen el mateix nombre màssic (A) però diferent nombre atòmic (Z).",
+            "Tenen el mateix nombre de protons (Z) però diferent nombre de neutrons (N).",
+            "Tenen diferent nombre de protons i diferent càrrega elèctrica.",
+            "Són àtoms d'elements diferents amb la mateixa massa."
+          ],
+          correct: 1,
+          explanation: () => `Els isòtops pertanyen al mateix element (mateix ${mInline("Z")}), però difereixen en el nombre de neutrons i, per tant, en el nombre màssic ${mInline("A")}.`
+        },
+        {
+          unit: "Unitat 1 · L'àtom",
+          q: () => `Quin tipus de radiació nuclear està formada per ones electromagnètiques sense càrrega elèctrica i requereix una capa gruixuda de plom per ser aturada?`,
+          options: () => [
+            `Radiació alfa (${mInline("\\alpha")})`,
+            `Radiació beta (${mInline("\\beta")})`,
+            `Radiació gamma (${mInline("\\gamma")})`,
+            `Radiació catòdica`
+          ],
+          correct: 2,
+          explanation: () => `La radiació gamma (${mInline("\\gamma")}) no té massa ni càrrega elèctrica i posseeix el poder de penetració més elevat.`
+        },
+        {
+          unit: "Unitat 1 · L'àtom",
+          q: () => `Segons el diagrama de Moeller, quina és la configuració electrònica de l'àtom de sofre (${mInline("Z = 16")}) i quants electrons de valència té?`,
+          options: () => [
+            `${mInline("1s^2\\, 2s^2\\, 2p^6\\, 3s^2\\, 3p^4")} — 6 electrons de valència`,
+            `${mInline("1s^2\\, 2s^2\\, 2p^6\\, 3s^2\\, 3p^4")} — 4 electrons de valència`,
+            `${mInline("1s^2\\, 2s^2\\, 2p^6\\, 3s^6")} — 6 electrons de valència`,
+            `${mInline("1s^2\\, 2s^2\\, 2p^6\\, 3s^2\\, 3p^6")} — 8 electrons de valència`
+          ],
+          correct: 0,
+          explanation: () => `La capa de valència del sofre és el nivell 3 (${mInline("3s^2\\, 3p^4")}), que conté en total ${mInline("2 + 4 = 6")} electrons de valència.`
+        },
+
+        // --- UNITAT 2: LA TAULA PERIÒDICA (5 preguntes) ---
+        {
+          unit: "Unitat 2 · La taula periòdica",
+          q: () => `Quin criteri va utilitzar Henry Moseley a principis del segle XX per ordenar definitivament els elements a la taula periòdica actual?`,
+          options: () => [
+            "La massa atòmica creixent",
+            "La densitat en estat sòlid",
+            "El nombre atòmic (Z) creixent",
+            "L'ordre alfabètic dels símbols químics"
+          ],
+          correct: 2,
+          explanation: () => `Moseley va comprovar que en ordenar els elements segons el nombre atòmic (${mInline("Z")}) creixent desapareixien les inversions que presentava la taula de Mendeleiev.`
+        },
+        {
+          unit: "Unitat 2 · La taula periòdica",
+          q: () => `Quina propietat física diferencia clarament els metalls dels no metalls a temperatura ambient?`,
+          options: () => [
+            "Els metalls són mals conductors de l'electricitat i no tenen lluïssor.",
+            "Els metalls tenen bona conductivitat tèrmica i elèctrica, lluïssor metàl·lica i són sòlids (excepte el mercuri, Hg).",
+            "Tots els no metalls són sòlids a temperatura ambient.",
+            "Els semimetalls condueixen l'electricitat millor que la plata."
+          ],
+          correct: 1,
+          explanation: () => `Els metalls presenten lluïssor, ductilitat, mal·leabilitat i alta conductivitat; l'únic metall líquid a temperatura ambient és el mercuri (${mInline("\\text{Hg}")}).`
+        },
+        {
+          unit: "Unitat 2 · La taula periòdica",
+          q: () => `Quina informació estructural ens proporciona el número del període (fila horitzontal) en què es troba un element?`,
+          options: () => [
+            "El nombre d'electrons de valència.",
+            "El nombre de neutrons del seu isòtop més abundant.",
+            "El nombre de nivells energètics (capes) ocupats per electrons.",
+            "La càrrega del catió que formarà."
+          ],
+          correct: 2,
+          explanation: () => `Tots els elements d'un mateix període tenen el mateix nombre de nivells electrònics, és a dir, la mateixa capa de valència.`
+        },
+        {
+          unit: "Unitat 2 · La taula periòdica",
+          q: () => `Per què els elements d'un mateix grup (columna vertical) de la taula periòdica tenen propietats químiques semblants?`,
+          options: () => [
+            "Perquè tenen la mateixa massa atòmica.",
+            "Perquè tenen el mateix nombre de protons al nucli.",
+            "Perquè tenen el mateix nombre d'electrons a la seva capa de valència.",
+            "Perquè pertanyen al mateix estat d'agregació."
+          ],
+          correct: 2,
+          explanation: () => `El comportament químic depèn dels electrons de valència; en tenir la mateixa estructura electrònica externa, reaccionen de manera anàloga.`
+        },
+        {
+          unit: "Unitat 2 · La taula periòdica",
+          q: () => `Si un element té la configuració electrònica ${mInline("1s^2\\, 2s^2\\, 2p^6\\, 3s^2\\, 3p^5")}, a quin període pertany i quants electrons de valència té?`,
+          options: () => [
+            "Període 3 i 7 electrons de valència",
+            "Període 5 i 3 electrons de valència",
+            "Període 3 i 5 electrons de valència",
+            "Període 2 i 7 electrons de valència"
+          ],
+          correct: 0,
+          explanation: () => `El nivell més alt ocupat és el 3 (període 3) i la suma d'electrons en aquest nivell és ${mInline("2 + 5 = 7")} electrons de valència (pertany al grup 17, halògens).`
+        },
+
+        // --- UNITAT 3: ENLLAÇ QUÍMIC (7 preguntes) ---
+        {
+          unit: "Unitat 3 · Enllaç químic",
+          q: () => `En què consisteix la regla de l'octet que explica la formació dels enllaços químics?`,
+          options: () => [
+            "Els àtoms tendeixen a tenir 8 protons al nucli per ser estables.",
+            "Els àtoms s'uneixen per assolir 8 electrons a la capa de valència, imitant la configuració dels gasos nobles (excepte l'heli, que en té 2).",
+            "Cada molècula ha d'estar formada exactament per 8 àtoms.",
+            "Els metalls sempre guanyen 8 electrons quan reaccionen."
+          ],
+          correct: 1,
+          explanation: () => `Els gasos nobles tenen configuració externa ${mInline("s^2p^6")} (8 electrons, o ${mInline("1s^2")} en el cas de ${mInline("\\text{He}")}), que els confereix una gran estabilitat.`
+        },
+        {
+          unit: "Unitat 3 · Enllaç químic",
+          q: () => `Quina és la diferència fonamental entre una molècula (com ${mInline("\\text{H}_2\\text{O}")}) i una xarxa cristal·lina (com ${mInline("\\text{NaCl}")})?`,
+          options: () => [
+            "Les molècules només contenen àtoms iguals i les xarxes sempre àtoms diferents.",
+            "La molècula està formada per un nombre determinat i fix d'àtoms, mentre que la xarxa cristal·lina és una agrupació ordenada d'un nombre indefinit de partícules.",
+            "Les molècules sempre són sòlides i les xarxes cristal·lines sempre són gasoses.",
+            "No hi ha cap diferència; totes dues es representen amb fórmules moleculars."
+          ],
+          correct: 1,
+          explanation: () => `En una xarxa cristal·lina com el ${mInline("\\text{CaCl}_2")} o el ${mInline("\\text{NaCl}")}, la fórmula indica la proporció entre ions, no una molècula aïllada.`
+        },
+        {
+          unit: "Unitat 3 · Enllaç químic",
+          q: () => `Com es forma l'enllaç iònic entre el sodi (${mInline("Z = 11")}) i el clor (${mInline("Z = 17")})?`,
+          options: () => [
+            "Comparteixen una parella d'electrons entre els dos nuclis.",
+            "El clor cedeix un electró al sodi.",
+            `El sodi cedeix 1 electró formant el catió ${mInline("\\text{Na}^+")}, el clor el capta formant l'anió ${mInline("\\text{Cl}^-")}, i s'atrauen electrostàticament.`,
+            "Es forma un núvol d'electrons deslocalitzats."
+          ],
+          correct: 2,
+          explanation: () => `L'enllaç iònic es dona entre un metall (cedeix electrons) i un no metall (capta electrons), originant ions de signe oposat units per atracció electrostàtica.`
+        },
+        {
+          unit: "Unitat 3 · Enllaç químic",
+          q: () => `Quin tipus d'enllaç s'estableix entre dos àtoms no metàl·lics que necessiten guanyar electrons per completar el seu octet, com a la molècula de ${mInline("\\text{HCl}")}?`,
+          options: () => [
+            "Enllaç iònic",
+            "Enllaç covalent, mitjançant la compartició de parelles d'electrons",
+            "Enllaç metàl·lic",
+            "Enllaç electrostàtic entre cations"
+          ],
+          correct: 1,
+          explanation: () => `Quan dos no metalls s'uneixen, cap dels dos cedeix electrons; els comparteixen per parelles formant un enllaç covalent.`
+        },
+        {
+          unit: "Unitat 3 · Enllaç químic",
+          q: () => `Per què els compostos iònics (com la sal comuna, ${mInline("\\text{NaCl}")}) no condueixen l'electricitat en estat sòlid, però sí quan estan dissolts en aigua?`,
+          options: () => [
+            "Perquè en estat sòlid no tenen càrregues elèctriques.",
+            "Perquè en estat sòlid els ions ocupen posicions fixes a la xarxa cristal·lina, mentre que en dissolució els ions tenen llibertat de moviment.",
+            "Perquè l'aigua destil·lada és un excel·lent conductor per si sola.",
+            "Perquè en dissoldre's es transformen en metalls."
+          ],
+          correct: 1,
+          explanation: () => `El corrent elèctric requereix càrregues en moviment. En dissoldre's un cristall iònic, la xarxa es trenca i els cations i anions es poden desplaçar lliurement.`
+        },
+        {
+          unit: "Unitat 3 · Enllaç químic",
+          q: () => `Tot i estar formats exclusivament per àtoms de carboni (${mInline("\\text{C}")}), per què el diamant és extremadament dur i aïllant, mentre que el grafit és tou i conductor?`,
+          options: () => [
+            "Perquè el diamant té enllaç iònic i el grafit enllaç metàl·lic.",
+            "Perquè presenten una estructura cristal·lina covalent diferent.",
+            "Perquè el grafit és una substància molecular líquida.",
+            "Perquè el diamant conté àtoms de ferro barrejats."
+          ],
+          correct: 1,
+          explanation: () => `Ambdós són cristalls atòmics covalents de carboni, però l'ordenació espacial dels seus àtoms i enllaços és diferent.`
+        },
+        {
+          unit: "Unitat 3 · Enllaç químic",
+          q: () => `Quina característica estructural de l'enllaç metàl·lic explica que els metalls siguin dúctils, mal·leables i bons conductors de l'electricitat?`,
+          options: () => [
+            "La formació de molècules individuals molt lleugeres.",
+            "La presència d'un núvol d'electrons deslocalitzats que envolta els cations metàl·lics i pot circular lliurement.",
+            "La compartició rígida d'electrons entre parelles d'àtoms.",
+            "L'absència total d'electrons a la capa de valència."
+          ],
+          correct: 1,
+          explanation: () => `Els electrons de valència dels metalls formen un núvol electrònic mòbil que manté units els cations i permet el pas del corrent elèctric i la deformació sense trencar-se.`
+        }
+      ];
+    }
+
+    // =========================================================================
+    // PREPARACIÓ DEL QÜESTIONARI AMB OPCIONS DESORDENADES PER SESSIÓ
+    // =========================================================================
+    function buildShuffledQuizData() {
+      return getBaseQuestions().map((item) => {
+        const rawOptions = item.options();
+        const taggedOptions = rawOptions.map((optHtml, idx) => ({
+          html: optHtml,
+          isCorrect: idx === item.correct
+        }));
+        const shuffledOptions = shuffleArray(taggedOptions);
+        const newCorrectIndex = shuffledOptions.findIndex((o) => o.isCorrect);
+
+        return {
+          unit: item.unit,
+          questionHtml: item.q(),
+          optionsHtml: shuffledOptions.map((o) => o.html),
+          correctIndex: newCorrectIndex,
+          explanationHtml: item.explanation()
+        };
+      });
+    }
+
+    // =========================================================================
+    // RENDERITZAT DEL QÜESTIONARI I LÒGICA D'INTERACCIÓ
+    // =========================================================================
+    const questionsContainer = document.getElementById("questionsContainer");
+    const progressFill = document.getElementById("progressFill");
+    const progressLabel = document.getElementById("progressLabel");
+    const quizForm = document.getElementById("quizForm");
+    const validationMsg = document.getElementById("validationMsg");
+    const resultPanel = document.getElementById("resultPanel");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const summaryText = document.getElementById("summaryText");
+    const syncStatus = document.getElementById("syncStatus");
+    const submitBtn = document.getElementById("submitBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    let activeQuestions = [];
+
+    function renderQuiz() {
+      activeQuestions = buildShuffledQuizData();
+      questionsContainer.innerHTML = "";
+      resultPanel.classList.remove("show");
+      validationMsg.style.display = "none";
+      submitBtn.disabled = false;
+
+      activeQuestions.forEach((item, idx) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = `q-card-${idx}`;
+
+        const header = document.createElement("div");
+        header.className = "question-header";
+        header.innerHTML = `
+          <span class="q-number">Pregunta ${idx + 1} de ${activeQuestions.length}</span>
+          <span class="q-unit">${item.unit}</span>
+        `;
+
+        const qText = document.createElement("div");
+        qText.className = "q-text";
+        qText.innerHTML = item.questionHtml;
+
+        const optionsList = document.createElement("div");
+        optionsList.className = "options-list";
+
+        item.optionsHtml.forEach((optHtml, optIdx) => {
+          const label = document.createElement("label");
+          label.className = "option-label";
+          label.id = `opt-${idx}-${optIdx}`;
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `q_${idx}`;
+          radio.value = optIdx;
+          radio.addEventListener("change", updateProgress);
+
+          const span = document.createElement("span");
+          span.innerHTML = optHtml;
+
+          label.appendChild(radio);
+          label.appendChild(span);
+          optionsList.appendChild(label);
+        });
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback-box";
+        feedback.id = `fb-${idx}`;
+
+        card.appendChild(header);
+        card.appendChild(qText);
+        card.appendChild(optionsList);
+        card.appendChild(feedback);
+        questionsContainer.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      for (let i = 0; i < activeQuestions.length; i++) {
+        if (document.querySelector(`input[name="q_${i}"]:checked`)) {
+          answered++;
+        }
+      }
+      const pct = Math.round((answered / activeQuestions.length) * 100);
+      progressFill.style.width = `${pct}%`;
+      progressLabel.textContent = `${answered} / ${activeQuestions.length} respostes`;
+    }
+
+    // =========================================================================
+    // CORRECCIÓ I ENVIAMENT DE RESULTATS A GOOGLE SHEETS (PESTANYA Unitats_1_2_3_3ESO)
+    // =========================================================================
+    async function sendScoreToSheet(payload) {
+      syncStatus.textContent = "⏳ Enregistrant la qualificació al full de càlcul de l'IES Algarb...";
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+        syncStatus.textContent = `✅ Qualificació enregistrada correctament per a ${payload.nom} (Aula: ${payload.aula}).`;
+      } catch (err) {
+        syncStatus.textContent = "⚠️ S'ha produït un error de connexió en enviar la nota. Fes una captura de pantalla d'aquest resultat.";
+      }
+    }
+
+    quizForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const studentName = document.getElementById("studentName").value.trim();
+      const classCode = document.getElementById("classCode").value.trim();
+
+      let allAnswered = true;
+      const userAnswers = [];
+
+      for (let i = 0; i < activeQuestions.length; i++) {
+        const selected = document.querySelector(`input[name="q_${i}"]:checked`);
+        if (!selected) {
+          allAnswered = false;
+        } else {
+          userAnswers.push(parseInt(selected.value, 10));
+        }
+      }
+
+      if (!studentName || !classCode || !allAnswered) {
+        validationMsg.style.display = "block";
+        validationMsg.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      validationMsg.style.display = "none";
+      submitBtn.disabled = true;
+
+      let hits = 0;
+      const mistakesList = [];
+
+      activeQuestions.forEach((item, idx) => {
+        const chosen = userAnswers[idx];
+        const isCorrect = chosen === item.correctIndex;
+        if (isCorrect) {
+          hits++;
+        } else {
+          mistakesList.push(`P${idx + 1}`);
+        }
+
+        // Bloquejar inputs i marcar colors
+        const radios = document.querySelectorAll(`input[name="q_${idx}"]`);
+        radios.forEach((r) => (r.disabled = true));
+
+        const correctLabel = document.getElementById(`opt-${idx}-${item.correctIndex}`);
+        correctLabel.classList.add("correct-opt");
+
+        if (!isCorrect) {
+          const wrongLabel = document.getElementById(`opt-${idx}-${chosen}`);
+          wrongLabel.classList.add("wrong-opt");
+        }
+
+        const fb = document.getElementById(`fb-${idx}`);
+        fb.classList.add("show", isCorrect ? "ok" : "ko");
+        fb.innerHTML = `${isCorrect ? "<strong>Correcte!</strong> " : "<strong>Incorrecte.</strong> "}${item.explanationHtml}`;
+      });
+
+      const misses = activeQuestions.length - hits;
+      const score10 = ((hits / activeQuestions.length) * 10).toFixed(2).replace(".", ",");
+      scoreDisplay.textContent = `${score10} / 10`;
+      summaryText.textContent = `Alumne/a: ${studentName} · Codi d'aula: ${classCode} · Has encertat ${hits} de ${activeQuestions.length} preguntes.`;
+
+      resultPanel.classList.add("show");
+      resultPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      const payload = {
+        pestanya: "Unitats_1_2_3_3ESO",
+        hora: new Date().toLocaleString("ca-ES"),
+        nom: studentName,
+        aula: classCode,
+        encerts: hits,
+        errades: misses,
+        total: activeQuestions.length,
+        nota: score10,
+        detallErrades: mistakesList.length > 0 ? mistakesList.join(", ") : "Cap errada"
+      };
+
+      await sendScoreToSheet(payload);
+    });
+
+    resetBtn.addEventListener("click", () => {
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Renderitzat immediat tan bon punt el DOM estigui llest
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", renderQuiz);
+    } else {
+      renderQuiz();
+    }
+  </script>
+</body>
+</html>
